@@ -1,0 +1,7 @@
+#!/bin/sh
+# Nsight Systems 2025.5 injection can violate the seccomp policy of /usr/bin/file.
+# Python's stdlib platform.libc_ver() runs `file` while Triton builds its cache
+# key at the first JIT call, which leaves a zombie and stalls the profiler.
+# Shadow the `file` utility for profiling sessions; application code and
+# Triton kernels run normally.
+exit 0

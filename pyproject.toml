@@ -1,0 +1,24 @@
+[project]
+name = "gridpipe"
+version = "0.6.0"
+description = "GridPipe-MOSS-Image-SFT, a compact, in-process MOSS-Image-SFT runner built on a row-major operation graph: paired cond/uncond weight sharing, dynamic VRAM budgeting, Triton-fused SiTU/RoPE, prompt caching, tiled VAE, resumable snapshots, and configurable batching."
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
+    "safetensors>=0.8.0",
+    "transformers>=5.27.1",
+    "torch>=2.16.0",
+    "triton>=3.9.0",
+    "nvidia-ml-py>=13.620.70",
+]
+
+[project.scripts]
+gridpipe = "gridpipe:main"
+
+[tool.uv.build-backend]
+module-name = "gridpipe"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
